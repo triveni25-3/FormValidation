@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Validation</title>
+</head>
+<body>
+    
+    <form name="myform" onsubmit="return formvalidation()">
+        User name : <input type="text" name="username"><br><br>
+        Password : <input type="password" name="password"><br><br>
+        Re-Enter Password : <input type="password" name="repwd"><br><br>
+        <input type="submit" value="Login here">
+    </form>
+
+    <script>
+        function formvalidation() {
+            var user = document.myform.username.value;
+            var pass1 = document.myform.password.value;
+            var pass2 = document.myform.repwd.value;
+
+            if (user === "") {
+                alert("Please enter a username");
+                return false;
+            }
+
+            if (pass1 === "" || pass2 === "") {
+                alert("Please enter both passwords");
+                return false;
+            }
+
+            if (pass1.length >= 6 && pass2.length >= 6) {
+            if (pass1 === pass2) {
+                alert("Passwords match! User Logged in Successfully");
+                window.location.href = "Home.html";
+                return false;
+            } else {
+                alert("Passwords are long enough but do NOT match!");
+                return false;
+            }
+        } else {
+            alert("Passwords must be at least 6 characters long");
+            return false;
+        }
+        }
+    </script>
+
+</body>
+</html>

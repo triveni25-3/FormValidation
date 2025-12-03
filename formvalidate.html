@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Validation</title>
+</head>
+<body>
+    
+    <form name="myform" onsubmit="return formvalidation()">
+        User name : <input type="text" name="username"><br><br>
+        Password : <input type="password" name="password"><br><br>
+        <input type="submit" value="Login here" name="btn">
+    </form>
+
+    <script>
+        function formvalidation() {
+            var User = document.myform.username.value;
+            var Password = document.myform.password.value;
+
+            if (User == null || User == "") {
+                alert("User name is not entered properly");
+                return false;
+            } 
+            else if (Password.length < 6) {
+                alert("Password must be at least 6 characters");
+                return false;
+            } 
+            else {
+                alert("User Logged in Successfully");
+                window.location.href = "Home.html";
+                return false;
+            }
+        }
+    </script>
+</body>
+</html>
